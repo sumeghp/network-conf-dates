@@ -80,8 +80,6 @@ python3 -m http.server
 - [OpenDyslexic](https://opendyslexic.org/) font by Abbie Gonzalez, used under the SIL Open Font License
 - Fonts: Bricolage Grotesque and Instrument Sans via Google Fonts
 
-If this saves you a missed deadline, you can [buy me a coffee](https://buymeacoffee.com/sumeghp).
-
 ## Licence
 
 Code: MIT (see [LICENSE](LICENSE)). Conference information is collected from public calls for papers.
