@@ -6,7 +6,7 @@
 <title>Security conferences dates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F5F6F9; --surface:#FFFFFF; --ink:#18213D; --muted:#636D85; --faint:#8D95A8; --line:#E2E5EC; --soft:#F0F2F6;
@@ -152,13 +152,14 @@ select{font:inherit;font-size:14px;height:36px;padding:0 28px 0 10px;border:1px 
 .empty{padding:34px;text-align:center;color:var(--muted)}
 
 /* prefs */
-header.top{padding:32px 130px 6px 24px}
-.prefs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sw{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-size:13.5px}
-.sw .knob{width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
-.sw .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
-.sw[aria-checked="true"] .knob{background:var(--focus)}
-.sw[aria-checked="true"] .knob::after{transform:translateX(12px)}
+header.top{position:relative;padding:48px 130px 6px 24px}
+.prefs{position:absolute;top:10px;right:clamp(24px,calc(150px - (100vw - 1120px)/2),150px);display:flex;align-items:center;gap:4px;z-index:5}
+.theme-toggle{width:28px;height:28px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.theme-toggle::before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.theme-toggle:hover{color:#D39A2E}
+.font-toggle{height:24px;padding:0 10px;border:0;border-radius:0;background:var(--ink);color:var(--paper);cursor:pointer;display:inline-flex;align-items:center;font:500 11.2px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.font-toggle:hover span{text-decoration:underline;text-underline-offset:3px}
+.font-toggle[aria-pressed="true"]{background:#D39A2E;color:#151417}
 .fork{position:fixed;top:0;right:0;z-index:40;width:150px;height:150px;overflow:hidden;font-size:0;pointer-events:none}
 .fork::before{content:"Fork me on GitHub";pointer-events:auto;position:absolute;top:30px;right:-44px;width:200px;transform:rotate(45deg);background:var(--ink);color:var(--surface);text-align:center;font:600 12.5px/30px var(--body);letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.18);border-top:1px dashed color-mix(in srgb,var(--surface) 45%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--surface) 45%,transparent)}
 .fork:hover::before{background:var(--focus)}
@@ -167,7 +168,7 @@ header.top{padding:32px 130px 6px 24px}
 .suggest h2{font:700 20px/1.2 var(--display);margin:0 0 4px}
 .suggest p{margin:0;color:var(--muted);max-width:56ch}
 .suggest-acts{display:flex;gap:8px;flex-wrap:wrap}
-@media (max-width:700px){ header.top{padding:58px 14px 6px} .fork{width:96px;height:96px} .fork::before{top:18px;right:-58px;font-size:10.5px;line-height:24px} }
+@media (max-width:700px){ header.top{padding:58px 14px 6px} .prefs{right:100px} .fork{width:96px;height:96px} .fork::before{top:18px;right:-58px;font-size:10.5px;line-height:24px} }
 .sig{position:relative;display:block;width:86px;height:56px;margin-left:auto;text-decoration:none;flex:none}
 .sig .plane{position:absolute;inset:0;background:#D39A2E;clip-path:polygon(0 0,100% 16%,100% 100%,0 82%);transition:background .15s}
 .sig .word{position:absolute;left:11px;top:21px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em;color:#151417;white-space:nowrap;transition:color .15s}
@@ -207,8 +208,8 @@ footer p{max-width:78ch;margin:6px 0}
     <p>Calls for papers across computer security and cryptography: the top four, IACR conferences, network, systems and hardware security, privacy, forensics and more.</p>
   </div>
   <div class="prefs">
-    <button class="sw" id="swDark" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>Dark mode</button>
-    <button class="sw" id="swDys" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>OpenDyslexic font</button>
+    <button class="font-toggle" id="swDys" type="button" aria-pressed="false" aria-label="Use OpenDyslexic font" title="Use OpenDyslexic font"><span>OpenDyslexic</span></button>
+    <button class="theme-toggle" id="swDark" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
   </div>
 </header>
 
@@ -515,8 +516,9 @@ setInterval(()=>{
 function applyPrefs(){
   const r=document.documentElement;
   r.dataset.theme=state.theme; r.dataset.dys=state.dys?"on":"off";
-  $("#swDark").setAttribute("aria-checked", state.theme==="dark");
-  $("#swDys").setAttribute("aria-checked", state.dys);
+  const tl="Switch to "+(state.theme==="dark"?"light":"dark")+" mode", fl=state.dys?"Use the default font":"Use OpenDyslexic font";
+  $("#swDark").setAttribute("aria-label",tl); $("#swDark").title=tl;
+  $("#swDys").setAttribute("aria-pressed",!!state.dys); $("#swDys").setAttribute("aria-label",fl); $("#swDys").title=fl;
 }
 $("#swDark").addEventListener("click",()=>{ state.theme=state.theme==="dark"?"light":"dark"; store.set("ld.theme",state.theme); applyPrefs(); });
 $("#swDys").addEventListener("click",()=>{ state.dys=!state.dys; store.set("ld.dys",state.dys); applyPrefs(); });

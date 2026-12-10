@@ -4,9 +4,9 @@ Countdowns to conference deadlines across computer security and cryptography: th
 
 **Live site:** https://sumeghp.github.io/network-conf-dates/
 
-Inspired by [aideadlin.es](https://aideadlin.es/), which does the same for AI/ML conferences. Sister sites: [Edu conferences dates](https://github.com/sumeghp/educonf-dates) and [DH conferences dates](https://github.com/sumeghp/dhconf-dates).
+Sister sites: [Edu conferences dates](https://github.com/sumeghp/educonf-dates) and [DH conferences dates](https://github.com/sumeghp/dhconf-dates).
 
-The venue list starts from [Guofei Gu's security conference ranking](https://people.engr.tamu.edu/guofei/sec_conf_stat.htm), with more venues added from the [IACR events calendar](https://www.iacr.org/events/) and [sec-deadlines](https://sec-deadlines.github.io/).
+The venue list starts from [Guofei Gu's security conference ranking](https://people.engr.tamu.edu/guofei/sec_conf_stat.htm), with more venues added from the [IACR events calendar](https://www.iacr.org/events/) and [sec-deadlines](https://sec-deadlines.github.io/). It also covers security and networking conferences held in India.
 
 ## Features
 

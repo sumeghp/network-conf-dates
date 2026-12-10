@@ -1,8 +1,8 @@
 // Conference data. Each deadline: date (YYYY-MM-DD), time (HH:MM, default 23:59), tz ('AoE' | 'UTC' | IANA zone),
 // status: 'announced' (official site) | 'provisional' (tentative / third-party listing) | 'estimated' (from last year's pattern)
 // rank: ICORE 2026 rank (A*, A, B, C) where one exists. tier: Guofei Gu's security ranking (1, 2, 3), where listed.
-// Last checked: 4 Nov 2026
-window.LAST_CHECKED = "2026-11-04";
+// Last checked: 10 Dec 2026
+window.LAST_CHECKED = "2026-12-10";
 window.TOPICS = {
   gen:    { label: "General security",              color: "#C03E66" },
   crypto: { label: "Cryptography",                  color: "#4C57C9" },
@@ -33,10 +33,12 @@ window.CONFERENCES = [
     id: "ccs27", country: "United States", start: "2027-10-11", short: "CCS", rank: "A*", tier: 1, year: 2027, name: "ACM Conference on Computer and Communications Security",
     topics: ["gen"], region: "Americas", place: "Atlanta, USA", dates: "11–15 Oct 2027",
     url: "https://www.sigsac.org/ccs/CCS2027/",
-    note: "The call for papers isn't out yet. CCS 2026 closed on 14 Jan and 29 Apr 2026, with abstract registration a week before each.",
+    note: "The official site has no call yet. These dates are from a third-party listing based on the draft call; confirm on the official site.",
     deadlines: [
-      { label: "First cycle papers", date: "2027-01-13", status: "estimated" },
-      { label: "Second cycle papers", date: "2027-04-28", status: "estimated" }
+      { label: "First cycle abstract registration", date: "2027-01-11", status: "provisional" },
+      { label: "First cycle papers", date: "2027-01-15", status: "provisional" },
+      { label: "Second cycle abstract registration", date: "2027-04-12", status: "provisional" },
+      { label: "Second cycle papers", date: "2027-04-19", status: "provisional" }
     ]
   },
   {
@@ -77,13 +79,12 @@ window.CONFERENCES = [
 
   /* ---------- Second tier ---------- */
   {
-    id: "esorics27", country: "TBA", start: "2027-09-13", short: "ESORICS", rank: "A", tier: 2, year: 2027, name: "European Symposium on Research in Computer Security",
-    topics: ["gen"], region: "Europe", place: "Venue TBA, Europe", dates: "Sep 2027",
-    url: "https://sites.google.com/di.uniroma1.it/esorics2026/",
-    note: "ESORICS 2026 (Rome) had two cycles, closing on 9 Jan and 21 Apr 2026.",
+    id: "esorics27", country: "Austria", start: "2027-09-13", short: "ESORICS", rank: "A", tier: 2, year: 2027, name: "European Symposium on Research in Computer Security",
+    topics: ["gen"], region: "Europe", place: "Vienna, Austria", dates: "13–17 Sep 2027",
+    url: "https://www.esorics2027.org/call-for/papers",
     deadlines: [
-      { label: "Cycle 1 papers", date: "2027-01-08", status: "estimated" },
-      { label: "Cycle 2 papers", date: "2027-04-20", status: "estimated" }
+      { label: "Cycle 1 papers", date: "2027-01-08", status: "announced" },
+      { label: "Cycle 2 papers", date: "2027-04-20", status: "announced" }
     ]
   },
   {
@@ -156,8 +157,8 @@ window.CONFERENCES = [
     ]
   },
   {
-    id: "csf27", country: "Japan", start: "2027-07-01", short: "CSF", rank: "A", tier: 2, year: 2027, name: "IEEE Computer Security Foundations Symposium",
-    topics: ["theory"], region: "Asia", place: "Tokyo, Japan", dates: "Summer 2027 (TBA)",
+    id: "csf27", country: "Japan", start: "2027-09-13", short: "CSF", rank: "A", tier: 2, year: 2027, name: "IEEE Computer Security Foundations Symposium",
+    topics: ["theory"], region: "Asia", place: "Tokyo, Japan", dates: "13–17 Sep 2027",
     url: "https://csf2027.ieee-security.org/",
     deadlines: [
       { label: "Summer cycle papers", date: "2026-08-03", status: "announced" },
@@ -173,9 +174,9 @@ window.CONFERENCES = [
     deadlines: [ { label: "Papers", date: "2027-02-18", status: "estimated" } ]
   },
   {
-    id: "asiacrypt27", country: "TBA", start: "2027-12-06", short: "Asiacrypt", rank: "A", tier: 2, year: 2027, name: "International Conference on the Theory and Application of Cryptology and Information Security (IACR)",
-    topics: ["crypto"], region: "Asia", place: "Venue TBA, Asia-Pacific", dates: "Dec 2027",
-    url: "https://www.iacr.org/conferences/",
+    id: "asiacrypt27", country: "Japan", start: "2027-12-13", short: "Asiacrypt", rank: "A", tier: 2, year: 2027, name: "International Conference on the Theory and Application of Cryptology and Information Security (IACR)",
+    topics: ["crypto"], region: "Asia", place: "Nagoya, Japan", dates: "13–17 Dec 2027",
+    url: "https://www.iacr.org/events/",
     note: "Asiacrypt 2026 (Hong Kong, 7–11 Dec) closed on 22 May 2026.",
     deadlines: [ { label: "Papers", date: "2027-05-21", status: "estimated" } ]
   },
@@ -300,13 +301,13 @@ window.CONFERENCES = [
     deadlines: [ { label: "Papers", date: "2026-12-15", status: "announced" } ]
   },
   {
-    id: "wisec27", country: "TBA", start: "2027-06-28", short: "WiSec", rank: "B", tier: 3, year: 2027, name: "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
-    topics: ["net"], region: "TBA", place: "Venue TBA", dates: "Summer 2027",
-    url: "https://www.sigsac.org/wisec/",
-    note: "The WiSec 2027 call isn't out yet. WiSec 2026 cycles closed on 18 Nov 2025 and 3 Mar 2026.",
+    id: "wisec27", country: "Singapore", start: "2027-06-29", short: "WiSec", rank: "B", tier: 3, year: 2027, name: "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+    topics: ["net"], region: "Asia", place: "Singapore", dates: "29 Jun–2 Jul 2027",
+    url: "https://ntu-dtc.github.io/wisec2027/call-for-papers/",
     deadlines: [
-      { label: "Cycle 1 papers", date: "2026-11-17", status: "estimated" },
-      { label: "Cycle 2 papers", date: "2027-03-02", status: "estimated" }
+      { label: "Cycle 1 papers", date: "2026-11-30", status: "announced" },
+      { label: "Cycle 2 papers", date: "2027-02-15", status: "announced" },
+      { label: "Posters and demos", date: "2027-04-05", status: "announced" }
     ]
   },
   {
@@ -398,11 +399,11 @@ window.CONFERENCES = [
     deadlines: [ { label: "Papers", date: "2027-08-26", status: "estimated" } ]
   },
   {
-    id: "secdev27", country: "TBA", start: "2027-07-05", short: "SecDev", year: 2027, name: "IEEE Secure Development Conference",
-    topics: ["sys"], region: "TBA", place: "Venue TBA", dates: "Summer 2027",
-    url: "https://secdev.ieee.org/",
-    note: "SecDev 2026 (Montreal) closed on 5 Feb 2026.",
-    deadlines: [ { label: "Papers", date: "2027-02-04", status: "estimated" } ]
+    id: "secdev27", country: "China", start: "2027-07-12", short: "SecDev", year: 2027, name: "ACM Secure Development Conference",
+    topics: ["sys"], region: "Asia", place: "Shenzhen, China", dates: "12–13 Jul 2027",
+    url: "https://conf.researchr.org/home/secdev-2027",
+    note: "Co-located with FSE 2027 (software engineering). The deadline is from a third-party listing; confirm on the official site.",
+    deadlines: [ { label: "Papers", date: "2027-01-29", status: "provisional" } ]
   },
   {
     id: "ares27", country: "TBA", start: "2027-08-23", short: "ARES", rank: "B", year: 2027, name: "International Conference on Availability, Reliability and Security",
@@ -467,8 +468,8 @@ window.CONFERENCES = [
   {
     id: "iciss27", country: "India", start: "2027-12-15", short: "ICISS", year: 2027, name: "International Conference on Information Systems Security",
     topics: ["gen"], region: "Asia", place: "Venue TBA, India", dates: "Dec 2027",
-    url: "https://www.iciss.org/",
-    note: "ICISS 2026 (CMI Chennai, 16–20 Dec) closed on 10 Jul 2026. ICORE lists it as a national (India) venue.",
+    url: "https://iciss.in/cfp/",
+    note: "ICISS 2026 (CMI Chennai, 16–20 Dec) was due on 10 Jul 2026, extended to 24 Jul. ICORE lists it as a national (India) venue.",
     deadlines: [ { label: "Papers", date: "2027-07-09", status: "estimated" } ]
   },
   {
@@ -525,13 +526,13 @@ window.CONFERENCES = [
     ]
   },
   {
-    id: "sac27", country: "TBA", start: "2027-08-25", short: "SAC", rank: "B", year: 2027, name: "Selected Areas in Cryptography",
-    topics: ["crypto"], region: "TBA", place: "Venue TBA", dates: "Aug 2027",
-    url: "https://www.iacr.org/events/",
-    note: "Not to be confused with ACM SAC. SAC 2026 (Ottawa) had deadlines on 2 Feb and 11 May 2026.",
+    id: "sac27", country: "Canada", start: "2027-08-23", short: "SAC", rank: "B", year: 2027, name: "Selected Areas in Cryptography",
+    topics: ["crypto"], region: "Americas", place: "Victoria, Canada", dates: "23–27 Aug 2027",
+    url: "https://sacworkshop.org/SAC27/",
+    note: "Not to be confused with ACM SAC.",
     deadlines: [
-      { label: "First deadline", date: "2027-02-01", status: "estimated" },
-      { label: "Second deadline", date: "2027-05-10", status: "estimated" }
+      { label: "Cycle 1 papers", date: "2027-02-08", status: "announced" },
+      { label: "Cycle 2 papers", date: "2027-05-17", status: "announced" }
     ]
   },
   {
@@ -558,7 +559,7 @@ window.CONFERENCES = [
   {
     id: "indocrypt27", country: "India", start: "2027-12-12", short: "Indocrypt", year: 2027, name: "International Conference on Cryptology in India",
     topics: ["crypto"], region: "Asia", place: "Venue TBA, India", dates: "Dec 2027",
-    url: "https://www.iacr.org/events/",
+    url: "https://indocrypt2026.cdacb.in/",
     note: "Indocrypt 2026 (Bengaluru, 13–16 Dec) closed on 15 Aug 2026. ICORE lists it as a national (India) venue.",
     deadlines: [ { label: "Papers", date: "2027-08-15", status: "estimated" } ]
   },
@@ -571,5 +572,34 @@ window.CONFERENCES = [
       { label: "Cycle 1 papers", date: "2027-06-18", status: "estimated" },
       { label: "Cycle 2 papers", date: "2027-09-10", status: "estimated" }
     ]
+  },
+  /* ---------- More conferences in India ---------- */
+  {
+    id: "pkia27", country: "India", start: "2027-09-09", short: "PKIA", year: 2027, name: "IEEE International Conference on Public Key Infrastructure and its Applications",
+    topics: ["crypto"], region: "Asia", place: "Bengaluru, India (expected)", dates: "Sep 2027",
+    url: "https://pkiindia.in/pkia/",
+    note: "PKIA 2026 (Bengaluru, 10–11 Sep) was due on 30 Apr 2026, extended to 31 May.",
+    deadlines: [ { label: "Papers", date: "2027-04-30", status: "estimated" } ]
+  },
+  {
+    id: "ants27", country: "India", start: "2027-12-16", short: "IEEE ANTS", year: 2027, name: "IEEE International Conference on Advanced Networks and Telecommunications Systems",
+    topics: ["net"], region: "Asia", place: "Venue TBA, India", dates: "Dec 2027",
+    url: "https://ants2026.ieee-ants.org/call-papers",
+    note: "A general networking conference that also takes security papers. ANTS 2026 (IIT Roorkee, 17–20 Dec) was due on 1 Jun 2026, extended to 8 Jul.",
+    deadlines: [ { label: "Papers", date: "2027-06-01", status: "estimated" } ]
+  },
+  {
+    id: "iseaisap28", country: "India", start: "2027-12-16", short: "ISEA-ISAP", year: 2028, name: "ISEA International Conference on Security and Privacy",
+    topics: ["gen", "net"], region: "Asia", place: "Venue TBA, India", dates: "Winter 2027–28",
+    url: "https://iitjammu.ac.in/isea-isap2027/",
+    note: "The 2027 edition (IIT Jammu, 17–19 Dec 2026) was due on 30 Jul 2026, extended to 10 Aug.",
+    deadlines: [ { label: "Papers", date: "2027-07-30", status: "estimated" } ]
+  },
+  {
+    id: "comsnets28", country: "India", start: "2028-01-04", short: "COMSNETS", year: 2028, name: "International Conference on Communication Systems and Networks",
+    topics: ["net"], region: "Asia", place: "Bengaluru, India (expected)", dates: "Jan 2028",
+    url: "https://comsnets.org/call_for_papers",
+    note: "A general networking conference that also takes security papers. COMSNETS 2027 runs 5–9 Jan 2027 in Bengaluru. The estimate follows COMSNETS 2026, which closed on 15 Sep 2025 after an extension. ICORE lists it as a national (India) venue.",
+    deadlines: [ { label: "Papers", date: "2027-09-15", status: "estimated" } ]
   }
 ];
